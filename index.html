@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parichit Sharma — Brand &amp; Marketing Manager · Amorino</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-white: #FFFFFF; --bg-light: #F5F5F7; --bg-dark: #1D1D1F; --bg-black: #000000;
+    --text-primary-light: #1D1D1F; --text-secondary-light: #6E6E73;
+    --text-primary-dark: #F5F5F7; --text-secondary-dark: #A1A1A6;
+    --accent-blue: #0071E3; --accent-blue-hover: #0077ED;
+    --accent-navy: #1D3557; --accent-navy-light: #2B5797;
+    --accent-blue-soft: #5E9EFF;
+    --divider-light: rgba(0,0,0,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-white); color: var(--text-primary-light);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; height: 52px; z-index: 9999;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 6px; }
+  .nav-name { font-size: 14px; font-weight: 600; color: var(--text-primary-light); text-decoration: none; }
+  .nav-sep { font-size: 14px; color: var(--text-secondary-light); }
+  .nav-co { font-size: 14px; font-weight: 400; color: var(--accent-blue); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-links { display: flex; gap: 20px; list-style: none; }
+  .nav-links a { color: var(--text-secondary-light); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text-primary-light); }
+
+  /* LANG TOGGLE */
+  .lang-toggle { display: flex; align-items: center; background: rgba(0,0,0,0.06); border-radius: 980px; padding: 3px; gap: 2px; }
+  .lang-btn { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 11px; border-radius: 980px; border: none; cursor: pointer; background: transparent; color: var(--text-secondary-light); transition: all 0.2s; }
+  .lang-btn.active { background: white; color: var(--text-primary-light); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 24px; }
+  .section-inner { max-width: 980px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 14px; }
+  .eyebrow-light { color: var(--accent-navy); }
+  .eyebrow-dark { color: #86868B; }
+  .section-heading { font-size: 42px; font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .section-subheading { font-size: 19px; font-weight: 400; line-height: 1.42; max-width: 620px; margin: 0 auto; }
+  .text-blue-light { color: var(--accent-navy-light); }
+  .text-blue-dark { color: var(--accent-blue-soft); }
+  .dark-section { background: var(--bg-dark); }
+  .dark-section .section-heading { color: var(--text-primary-dark); }
+  .dark-section .section-subheading { color: var(--text-secondary-dark); }
+  .dark-section p { color: var(--text-secondary-dark); }
+  .light-section { background: var(--bg-light); }
+  .light-section .section-heading { color: var(--text-primary-light); }
+  .light-section .section-subheading { color: var(--text-secondary-light); }
+  .white-section { background: var(--bg-white); }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; background: var(--bg-black); display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; }
+  .hero-content { max-width: 780px; display: flex; flex-direction: column; align-items: center; }
+  .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #5E9EFF; border: 1px solid rgba(94,158,255,0.3); border-radius: 980px; padding: 7px 18px; display: inline-block; margin-bottom: 28px; }
+  .hero h1 { font-size: 60px; font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; color: var(--text-primary-dark); margin-bottom: 22px; }
+  .hero-sub { font-size: 21px; font-weight: 400; line-height: 1.45; color: var(--text-secondary-dark); max-width: 580px; margin-bottom: 44px; }
+  .cta-group { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .cta-button { display: inline-block; background: var(--accent-blue); color: white; padding: 12px 26px; border-radius: 980px; font-size: 16px; font-weight: 400; text-decoration: none; transition: background 0.25s; }
+  .cta-button:hover { background: var(--accent-blue-hover); }
+  .cta-link { display: inline-block; color: var(--accent-blue-soft); padding: 12px 20px; font-size: 16px; text-decoration: none; }
+  .cta-link:hover { text-decoration: underline; }
+
+  /* ── CARDS ── */
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .feature-card { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 32px 26px; }
+  .feature-card.light { background: var(--bg-white); }
+  .card-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 6px; padding: 4px 9px; margin-bottom: 14px; }
+  .tag-blue { background: rgba(94,158,255,0.14); color: #5E9EFF; }
+  .tag-green { background: rgba(52,199,89,0.14); color: #34C759; }
+  .tag-amber { background: rgba(255,159,10,0.14); color: #FF9F0A; }
+  .tag-teal { background: rgba(90,200,250,0.14); color: #5AC8FA; }
+  .tag-purple { background: rgba(175,82,222,0.14); color: #AF52DE; }
+  .feature-card h3 { font-size: 18px; font-weight: 600; line-height: 1.28; margin-bottom: 10px; color: var(--text-primary-dark); }
+  .feature-card.light h3 { color: var(--text-primary-light); }
+  .feature-card p { font-size: 14px; line-height: 1.58; color: var(--text-secondary-dark); }
+  .feature-card.light p { color: var(--text-secondary-light); }
+
+  /* ── FIT GRID ── */
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fit-item { background: var(--bg-light); border-radius: 14px; padding: 26px 28px; }
+  .fit-label { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-navy); margin-bottom: 6px; }
+  .fit-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 5px; color: var(--text-primary-light); }
+  .fit-item p { font-size: 13px; color: var(--text-secondary-light); line-height: 1.52; }
+  .proof { font-size: 12px; font-weight: 600; color: var(--accent-navy-light); margin-top: 7px; }
+
+  /* ── 90 DAYS ── */
+  .moves-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .move-card { background: var(--bg-white); border-radius: 16px; padding: 32px 26px; }
+  .move-number { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 10px; display: block; }
+  .move-card h3 { font-size: 17px; font-weight: 600; color: var(--text-primary-light); margin-bottom: 16px; line-height: 1.3; }
+  .move-row { margin-bottom: 10px; }
+  .move-label { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-navy); margin-bottom: 4px; display: block; }
+  .move-row p { font-size: 14px; color: var(--text-secondary-light); line-height: 1.55; }
+
+  /* ── TIMELINE ── */
+  .timeline { max-width: 680px; margin: 0 auto; }
+  .timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 24px 0; border-top: 1px solid var(--divider-light); }
+  .timeline-item:last-child { border-bottom: 1px solid var(--divider-light); }
+  .timeline-date { color: var(--text-secondary-light); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  .timeline-content h3 { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+  .timeline-content .role-sub { font-size: 13px; color: var(--accent-navy-light); margin-bottom: 6px; font-weight: 500; }
+  .timeline-content p { font-size: 14px; color: var(--text-secondary-light); line-height: 1.55; }
+
+  /* ── STATS ── */
+  .stats-row { display: flex; justify-content: center; gap: 56px; margin-top: 44px; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-number { font-size: 38px; font-weight: 700; letter-spacing: -0.015em; color: var(--text-primary-dark); }
+  .stat-label { font-size: 13px; color: var(--text-secondary-dark); margin-top: 4px; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--bg-black); text-align: center; }
+  .contact-section .section-heading { color: var(--text-primary-dark); }
+  .contact-section .section-subheading { color: var(--text-secondary-dark); }
+  .contact-details { margin-top: 36px; display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+  .contact-item { font-size: 16px; color: var(--text-secondary-dark); }
+  .contact-item a { color: var(--accent-blue-soft); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+  .work-auth-badge {
+    display: inline-block; font-size: 13px; font-weight: 500;
+    color: #34C759; border: 1px solid rgba(52,199,89,0.3);
+    border-radius: 980px; padding: 8px 20px;
+  }
+
+  /* ── ANIMATE ── */
+  .animate-on-scroll { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 734px) {
+    .hero h1 { font-size: 34px; } .hero-sub { font-size: 17px; }
+    .section-heading { font-size: 28px; } .section-subheading { font-size: 16px; }
+    section { padding: 64px 20px; }
+    .feature-grid, .moves-grid { grid-template-columns: 1fr; }
+    .fit-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+    .stats-row { gap: 28px; }
+    .nav-links { display: none; }
+  }
+  @media (min-width: 735px) and (max-width: 1068px) {
+    .hero h1 { font-size: 44px; } .section-heading { font-size: 34px; }
+    .moves-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── LANG SYSTEM ── */
+  [data-lang] { display: none; }
+  .lang-en [data-lang="en"],
+  .lang-fr [data-lang="fr"] { display: block; }
+  span[data-lang] { display: none; }
+  .lang-en span[data-lang="en"],
+  .lang-fr span[data-lang="fr"] { display: inline; }
+</style>
+</head>
+<body class="lang-en">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a class="nav-name" href="#">Parichit Sharma</a>
+    <span class="nav-sep">·</span>
+    <span class="nav-co">
+      <span data-lang="en">Application for Amorino</span>
+      <span data-lang="fr">Candidature chez Amorino</span>
+    </span>
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#intel"><span data-lang="en">Intel</span><span data-lang="fr">Analyse</span></a></li>
+      <li><a href="#fit"><span data-lang="en">Fit</span><span data-lang="fr">Adéquation</span></a></li>
+      <li><a href="#90days"><span data-lang="en">90 Days</span><span data-lang="fr">90 Jours</span></a></li>
+      <li><a href="#experience"><span data-lang="en">Experience</span><span data-lang="fr">Expérience</span></a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span data-lang="en">Job Application — Brand &amp; Marketing Manager · Amorino · Paris</span>
+      <span data-lang="fr">Candidature — Brand &amp; Marketing Manager · Amorino · Paris</span>
+    </div>
+    <h1>
+      <span data-lang="en">Built to bridge <span style="color:var(--accent-blue-soft)">HQ strategy</span> and franchise execution.</span>
+      <span data-lang="fr">Relier la <span style="color:var(--accent-blue-soft)">stratégie HQ</span> à l'exécution franchise.</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-lang="en">I ran this brief at Global Blue — six EMEA markets, 30+ premium brand partners, full CAP ownership. Now I want to bring that to Amorino's US expansion.</span>
+      <span data-lang="fr">J'ai géré exactement ce périmètre chez Global Blue — six marchés EMEA, 30+ partenaires premium, ownership complet du CAP. Je veux porter ça pour l'expansion US d'Amorino.</span>
+    </p>
+    <div class="cta-group">
+      <a href="#fit" class="cta-button">
+        <span data-lang="en">See the fit</span>
+        <span data-lang="fr">Voir l'adéquation</span>
+      </a>
+      <a href="#contact" class="cta-link">
+        <span data-lang="en">Get in touch →</span>
+        <span data-lang="fr">Me contacter →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY INTEL -->
+<section class="dark-section" id="intel">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow eyebrow-dark">
+        <span data-lang="en">Company Intelligence</span>
+        <span data-lang="fr">Analyse Marché</span>
+      </span>
+      <h2 class="section-heading">
+        <span data-lang="en">What I know about <span class="text-blue-dark">Amorino right now</span></span>
+        <span data-lang="fr">Ce que je sais sur <span class="text-blue-dark">Amorino aujourd'hui</span></span>
+      </h2>
+      <p class="section-subheading">
+        <span data-lang="en">Three signals that shaped how I read this role.</span>
+        <span data-lang="fr">Trois signaux qui ont orienté ma lecture du poste.</span>
+      </p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card animate-on-scroll delay-1">
+        <span class="card-tag tag-blue">
+          <span data-lang="en">Growth Signal</span>
+          <span data-lang="fr">Signal Croissance</span>
+        </span>
+        <h3>
+          <span data-lang="en">300+ stores. US is early-stage.</span>
+          <span data-lang="fr">300+ boutiques. Les US sont en phase d'amorçage.</span>
+        </h3>
+        <p>
+          <span data-lang="en">Lincoln Center opened in 2025. Texas has five locations. The US franchise pipeline is live — marketing infrastructure needs to scale now.</span>
+          <span data-lang="fr">Lincoln Center a ouvert en 2025. Le Texas compte cinq boutiques. Le pipeline franchise US est actif — l'infrastructure marketing doit scaler maintenant.</span>
+        </p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <span class="card-tag tag-amber">
+          <span data-lang="en">Franchise Tension</span>
+          <span data-lang="fr">Tension Franchise</span>
+        </span>
+        <h3>
+          <span data-lang="en">Premium brand. Decentralised execution.</span>
+          <span data-lang="fr">Marque premium. Exécution décentralisée.</span>
+        </h3>
+        <p>
+          <span data-lang="en">Amorino's identity depends on consistent craft and visual standards across every door. In a franchise model, that alignment doesn't happen automatically.</span>
+          <span data-lang="fr">L'identité d'Amorino repose sur des standards artisanaux et visuels cohérents dans chaque boutique. Dans un modèle franchise, cet alignement ne se fait pas tout seul.</span>
+        </p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <span class="card-tag tag-green">
+          <span data-lang="en">Content Opportunity</span>
+          <span data-lang="fr">Opportunité Contenu</span>
+        </span>
+        <h3>
+          <span data-lang="en">TikTok &amp; Reels are wide open.</span>
+          <span data-lang="fr">TikTok &amp; Reels : un terrain vierge.</span>
+        </h3>
+        <p>
+          <span data-lang="en">The gelato rose is one of the most visually distinctive food rituals in the US. No competitor has built a content engine around it. Amorino owns that moment.</span>
+          <span data-lang="fr">La rose de gelato est l'un des rituels alimentaires les plus distinctifs aux US. Aucun concurrent n'en a fait un moteur de contenu. Amorino possède ce moment.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section class="white-section" id="fit">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow eyebrow-light">
+        <span data-lang="en">Candidate Fit</span>
+        <span data-lang="fr">Adéquation Candidat</span>
+      </span>
+      <h2 class="section-heading">
+        <span data-lang="en">Five <span class="text-blue-light">direct matches.</span> No stretches.</span>
+        <span data-lang="fr">Cinq <span class="text-blue-light">correspondances directes.</span> Sans approximation.</span>
+      </h2>
+      <p class="section-subheading">
+        <span data-lang="en">Each JD requirement maps to something I've done — with results I can stand behind.</span>
+        <span data-lang="fr">Chaque exigence du poste correspond à une expérience concrète, avec des résultats mesurables.</span>
+      </p>
+    </div>
+    <div class="fit-grid animate-on-scroll delay-1">
+
+      <div class="fit-item">
+        <div class="fit-label"><span data-lang="en">HQ ↔ Market Interface</span><span data-lang="fr">Interface HQ ↔ Marché</span></div>
+        <h4><span data-lang="en">Six EMEA markets, full CAP ownership</span><span data-lang="fr">Six marchés EMEA, ownership du CAP</span></h4>
+        <p><span data-lang="en">At Global Blue, I led the commercial activation plan across six EMEA markets — localising assets, CMS pages, and newsletters while maintaining brand standards for 30+ luxury retail partners.</span><span data-lang="fr">Chez Global Blue, j'ai piloté le CAP sur six marchés EMEA — localisation des assets, CMS et newsletters pour 30+ partenaires retail de luxe.</span></p>
+        <div class="proof">→ €250K revenue · +24.6% ROI</div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-label"><span data-lang="en">Social &amp; Content</span><span data-lang="fr">Social &amp; Contenu</span></div>
+        <h4><span data-lang="en">US-specific TikTok &amp; Reels strategy</span><span data-lang="fr">Stratégie TikTok &amp; Reels pour le marché US</span></h4>
+        <p><span data-lang="en">At Upfluence, I built a US-focused content strategy across TikTok, Instagram, and YouTube — managing agencies and production for platform-native formats.</span><span data-lang="fr">Chez Upfluence, j'ai conçu une stratégie contenu US sur TikTok, Instagram et YouTube — gestion d'agences et production de formats natifs.</span></p>
+        <div class="proof">→ +21% engagement</div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-label"><span data-lang="en">Franchise Support</span><span data-lang="fr">Support Franchise</span></div>
+        <h4><span data-lang="en">Network activation at scale</span><span data-lang="fr">Activation réseau à grande échelle</span></h4>
+        <p><span data-lang="en">Field activations for Chanel and Prada at Global Blue. Onboarded 1,000+ US creators at Upfluence using a franchise-equivalent activation model.</span><span data-lang="fr">Activations terrain pour Chanel et Prada chez Global Blue. Intégration de 1 000+ créateurs US chez Upfluence avec un modèle d'activation comparable à un réseau franchise.</span></p>
+        <div class="proof">→ +16% partner activation</div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-label">CRM</div>
+        <h4><span data-lang="en">End-to-end CRM calendar</span><span data-lang="fr">Calendrier CRM de bout en bout</span></h4>
+        <p><span data-lang="en">Designed full CRM automation at Upfluence — multi-touch email sequences and onboarding flows in HubSpot, tracked against activation, CSAT, and churn.</span><span data-lang="fr">Conception du CRM chez Upfluence — séquences email multi-touch et onboarding HubSpot, suivi d'impact sur activation, CSAT et churn.</span></p>
+        <div class="proof">→ +11.2% activation · −6% churn</div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-label"><span data-lang="en">Store Openings &amp; Events</span><span data-lang="fr">Ouvertures &amp; Événements</span></div>
+        <h4><span data-lang="en">360° field marketing, multi-market</span><span data-lang="fr">Marketing terrain 360°, multi-marchés</span></h4>
+        <p><span data-lang="en">Led store opening activations across DACH, Denmark, and the Netherlands — logistics, on-site branding, and paid media assets end to end.</span><span data-lang="fr">Pilotage d'ouvertures en DACH, Danemark et Pays-Bas — logistique, branding on-site et assets paid media de A à Z.</span></p>
+        <div class="proof">→ +32% event visibility</div>
+      </div>
+
+      <div class="fit-item">
+        <div class="fit-label"><span data-lang="en">HQ Proximity</span><span data-lang="fr">Proximité HQ</span></div>
+        <h4><span data-lang="en">Paris-based. US-market literate.</span><span data-lang="fr">Basé à Paris. Expérience marché US.</span></h4>
+        <p><span data-lang="en">Based in Paris with direct experience running US-facing strategies at Upfluence and Emergence Software. I understand both sides of the HQ ↔ US equation.</span><span data-lang="fr">Basé à Paris avec une expérience directe sur des stratégies orientées US chez Upfluence et Emergence Software. Je comprends les deux côtés de l'équation HQ ↔ US.</span></p>
+        <div class="proof"><span data-lang="en">→ Fluent English · French · APS</span><span data-lang="fr">→ Anglais courant · Français · APS</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LANDSCAPE -->
+<section class="dark-section">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow eyebrow-dark"><span data-lang="en">Market Intelligence</span><span data-lang="fr">Intelligence Marché</span></span>
+      <h2 class="section-heading">
+        <span data-lang="en">The US premium gelato <span class="text-blue-dark">landscape</span></span>
+        <span data-lang="fr">Le marché US du gelato <span class="text-blue-dark">premium</span></span>
+      </h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card animate-on-scroll delay-1">
+        <span class="card-tag tag-teal"><span data-lang="en">Competitor</span><span data-lang="fr">Concurrent</span></span>
+        <h3>Grom (Unilever)</h3>
+        <p><span data-lang="en">Pulled back from US standalone locations. Amorino's boutique model has cleaner air in major cities.</span><span data-lang="fr">A réduit ses implantations US. Le modèle boutique d'Amorino a le champ libre dans les grandes villes.</span></p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <span class="card-tag tag-purple"><span data-lang="en">Competitor</span><span data-lang="fr">Concurrent</span></span>
+        <h3>Talenti (Unilever)</h3>
+        <p><span data-lang="en">Retail-dominant, heavy paid media. Proves US consumers pay a premium for Italian-origin gelato — Amorino owns the in-store experience Talenti can't replicate.</span><span data-lang="fr">Dominant en GMS, fort en paid media. Preuve que les consommateurs US paient le premium pour le gelato italien — Amorino possède l'expérience en boutique que Talenti ne peut pas répliquer.</span></p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <span class="card-tag tag-amber"><span data-lang="en">Gap</span><span data-lang="fr">Opportunité</span></span>
+        <h3><span data-lang="en">Nobody owns the craft ritual.</span><span data-lang="fr">Personne n'a capturé le rituel artisanal.</span></h3>
+        <p><span data-lang="en">No gelato brand has built a short-form content engine around the making process. Amorino's rose-shaping ritual is the Chipotle bowl moment of gelato — still waiting to be activated.</span><span data-lang="fr">Aucune marque de gelato n'a construit de contenu court-format autour du geste artisanal. Le façonnage de la rose est le moment Chipotle d'Amorino — il attend juste d'être activé.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 90 DAYS -->
+<section class="light-section" id="90days">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow eyebrow-light"><span data-lang="en">First 90 Days</span><span data-lang="fr">90 Premiers Jours</span></span>
+      <h2 class="section-heading">
+        <span data-lang="en">Three moves I'd <span class="text-blue-light">explore early</span></span>
+        <span data-lang="fr">Trois actions à <span class="text-blue-light">explorer rapidement</span></span>
+      </h2>
+      <p class="section-subheading">
+        <span data-lang="en">Hypotheses, not promises — subject to what I learn from the team.</span>
+        <span data-lang="fr">Des hypothèses, pas des promesses — à affiner avec l'équipe.</span>
+      </p>
+    </div>
+    <div class="moves-grid animate-on-scroll delay-1">
+      <div class="move-card">
+        <div class="move-number">01</div>
+        <h3><span data-lang="en">Franchise activation audit</span><span data-lang="fr">Audit activation franchise</span></h3>
+        <div class="move-row">
+          <div class="move-label"><span data-lang="en">Why</span><span data-lang="fr">Pourquoi</span></div>
+          <p><span data-lang="en">Activation quality varies across US locations. The weakest door defines brand perception.</span><span data-lang="fr">La qualité d'activation varie d'une boutique à l'autre. La moins bonne détermine la perception de la marque.</span></p>
+        </div>
+        <div class="move-row">
+          <div class="move-label"><span data-lang="en">Action</span><span data-lang="fr">Action</span></div>
+          <p><span data-lang="en">Map gaps, identify top performers, build a replicable store-opening playbook covering digital, influencer, and on-site assets.</span><span data-lang="fr">Cartographier les écarts, identifier les meilleures pratiques, construire un playbook d'ouverture reproductible.</span></p>
+        </div>
+      </div>
+      <div class="move-card">
+        <div class="move-number">02</div>
+        <h3><span data-lang="en">Gelato artist content engine</span><span data-lang="fr">Moteur de contenu "gelato artist"</span></h3>
+        <div class="move-row">
+          <div class="move-label"><span data-lang="en">Why</span><span data-lang="fr">Pourquoi</span></div>
+          <p><span data-lang="en">The rose-shaping ritual is a visual asset Amorino uniquely owns. Short-form video has barely touched it.</span><span data-lang="fr">Le façonnage de la rose est un asset visuel qu'Amorino possède en exclusivité. La vidéo courte n'a pas encore exploité ça.</span></p>
+        </div>
+        <div class="move-row">
+          <div class="move-label"><span data-lang="en">Action</span><span data-lang="fr">Action</span></div>
+          <p><span data-lang="en">Partner with 10–15 US food creators on a TikTok and Reels series filmed at existing franchise locations.</span><span data-lang="fr">Partenariat avec 10–15 créateurs food US pour une série TikTok/Reels tournée dans les boutiques existantes.</span></p>
+        </div>
+      </div>
+      <div class="move-card">
+        <div class="move-number">03</div>
+        <h3><span data-lang="en">US-localised CRM calendar</span><span data-lang="fr">Calendrier CRM localisé US</span></h3>
+        <div class="move-row">
+          <div class="move-label"><span data-lang="en">Why</span><span data-lang="fr">Pourquoi</span></div>
+          <p><span data-lang="en">US seasonality doesn't map onto European campaign windows. A localised calendar converts loyalty members into repeat visits.</span><span data-lang="fr">La saisonnalité US ne correspond pas aux fenêtres campagne européennes. Un calendrier localisé convertit les membres fidélité en visites récurrentes.</span></p>
+        </div>
+        <div class="move-row">
+          <div class="move-label"><span data-lang="en">Action</span><span data-lang="fr">Action</span></div>
+          <p><span data-lang="en">Build a US CRM calendar around American consumer moments, coordinated with HQ product launch windows.</span><span data-lang="fr">Construire un calendrier CRM US calé sur les moments consommateur américains, coordonné avec les lancements HQ.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="white-section" id="experience">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow eyebrow-light"><span data-lang="en">Experience</span><span data-lang="fr">Expérience</span></span>
+      <h2 class="section-heading">
+        <span data-lang="en">Five years. <span class="text-blue-light">Three markets.</span></span>
+        <span data-lang="fr">Cinq ans. <span class="text-blue-light">Trois marchés.</span></span>
+      </h2>
+    </div>
+    <div class="timeline animate-on-scroll delay-1">
+      <div class="timeline-item">
+        <div class="timeline-date">2025 – <span data-lang="en">Present</span><span data-lang="fr">Aujourd'hui</span></div>
+        <div class="timeline-content">
+          <h3>Emergence Software</h3>
+          <div class="role-sub"><span data-lang="en">Growth &amp; Marketing Strategy Consultant</span><span data-lang="fr">Consultant Growth &amp; Stratégie Marketing</span></div>
+          <p><span data-lang="en">Market intelligence for 4 US B2B software companies. KPI dashboard cutting weekly reporting by 46%.</span><span data-lang="fr">Veille marché pour 4 éditeurs logiciels B2B américains. Dashboard KPI réduisant le reporting de 46%.</span></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Feb – May 2025</div>
+        <div class="timeline-content">
+          <h3>Global Blue · Paris</h3>
+          <div class="role-sub">Associate Digital Marketing Manager</div>
+          <p><span data-lang="en">CAP across 6 EMEA markets. Partners: Chanel, Prada and 30+ luxury brands. €250K incremental revenue, +24.6% ROI.</span><span data-lang="fr">CAP sur 6 marchés EMEA. Partenaires : Chanel, Prada et 30+ marques de luxe. €250K de revenus incrémentaux, +24.6% ROI.</span></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar – Oct 2024</div>
+        <div class="timeline-content">
+          <h3>Upfluence · Lyon</h3>
+          <div class="role-sub">Associate Product Marketing Manager</div>
+          <p><span data-lang="en">US content strategy (TikTok, Reels, YouTube). HubSpot CRM automation. 1,000+ US creators onboarded. 480 qualified B2B leads via paid social.</span><span data-lang="fr">Stratégie contenu US (TikTok, Reels, YouTube). Automatisation HubSpot. 1 000+ créateurs intégrés. 480 leads qualifiés via paid social.</span></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2019 – 2023</div>
+        <div class="timeline-content">
+          <h3>ARTH · New Delhi</h3>
+          <div class="role-sub">Product &amp; Growth Marketing Manager</div>
+          <p><span data-lang="en">Brand activation across 9 markets in 11 months. London Business School Real Innovation Award.</span><span data-lang="fr">Activation marque sur 9 marchés en 11 mois. London Business School Real Innovation Award.</span></p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2022 – 2024</div>
+        <div class="timeline-content">
+          <h3>Grenoble École de Management</h3>
+          <div class="role-sub">MSc Marketing Management</div>
+          <p><span data-lang="en">Digital Marketing, CRM, SEO, Market Intelligence, Brand Communication.</span><span data-lang="fr">Marketing Digital, CRM, SEO, Intelligence Marché, Communication de Marque.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow eyebrow-dark"><span data-lang="en">Let's Talk</span><span data-lang="fr">Prenons Contact</span></span>
+      <h2 class="section-heading">
+        <span data-lang="en">Ready when you are.</span>
+        <span data-lang="fr">Disponible dès que vous souhaitez.</span>
+      </h2>
+      <p class="section-subheading">
+        <span data-lang="en">My CV is attached. Happy to speak any time.</span>
+        <span data-lang="fr">Mon CV est joint. Disponible pour un entretien à votre convenance.</span>
+      </p>
+    </div>
+    <div class="stats-row animate-on-scroll delay-1">
+      <div class="stat-item">
+        <div class="stat-number">6</div>
+        <div class="stat-label"><span data-lang="en">EMEA Markets</span><span data-lang="fr">Marchés EMEA</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30+</div>
+        <div class="stat-label"><span data-lang="en">Premium Partners</span><span data-lang="fr">Partenaires Premium</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1,000+</div>
+        <div class="stat-label"><span data-lang="en">Creators Onboarded</span><span data-lang="fr">Créateurs Intégrés</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">€250K</div>
+        <div class="stat-label"><span data-lang="en">Revenue Generated</span><span data-lang="fr">Revenus Générés</span></div>
+      </div>
+    </div>
+    <div class="contact-details animate-on-scroll delay-2">
+      <div class="contact-item">
+        <span data-lang="en">Email:</span><span data-lang="fr">Email :</span>
+        <span id="email-link">—</span>
+      </div>
+      <div class="contact-item">
+        <span data-lang="en">Phone:</span><span data-lang="fr">Tél. :</span>
+        <a href="tel:+33752983575">+33 7 52 98 35 75</a>
+      </div>
+      <div class="contact-item">
+        <a href="https://linkedin.com/in/parichit" target="_blank">linkedin.com/in/parichit →</a>
+      </div>
+    </div>
+    <div style="margin-top:32px;text-align:center;" class="animate-on-scroll delay-3">
+      <div class="work-auth-badge">
+        <span data-lang="en">✓ Fully authorised to work in France — no sponsorship required</span>
+        <span data-lang="fr">✓ Pleinement autorisé à travailler en France — aucun visa requis</span>
+      </div>
+    </div>
+    <div style="margin-top:24px;text-align:center;" class="animate-on-scroll delay-3">
+      <a href="#fit" class="cta-button">
+        <span data-lang="en">Review the fit →</span>
+        <span data-lang="fr">Voir l'adéquation →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Email at runtime (Cloudflare-safe)
+  (function() {
+    var el = document.getElementById('email-link');
+    if (el) {
+      var addr = 'sparichit6' + '@' + 'gmail.com';
+      el.innerHTML = '<a href="mailto:' + addr + '">' + addr + '</a>';
+    }
+  })();
+
+  // Language toggle
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+  }
+
+  // Scroll animations
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.animate-on-scroll').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+</html>
